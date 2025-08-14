@@ -1,0 +1,94 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "To-Do API",
+    "version": "1.0.0",
+    "description": "API para la gestión de tareas"
+  },
+  "basePath": "/",
+  "schemes": ["http"],
+  "paths": {
+    "/todos": {
+      "get": {
+        "summary": "Obtener todas las tareas",
+        "responses": {
+          "200": {
+            "description": "Lista de tareas",
+            "schema": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/Todo" }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear una nueva tarea",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": { "$ref": "#/definitions/TodoInput" }
+          }
+        ],
+        "responses": {
+          "201": { "description": "Tarea creada" }
+        }
+      }
+    },
+    "/todos/{id}": {
+      "put": {
+        "summary": "Actualizar una tarea",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": { "$ref": "#/definitions/TodoInput" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Tarea actualizada" }
+        }
+      },
+      "delete": {
+        "summary": "Eliminar una tarea",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Tarea eliminada" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Todo": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "TodoInput": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["title"]
+    }
+  }
+}
